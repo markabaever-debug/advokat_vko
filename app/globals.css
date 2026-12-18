@@ -1576,3 +1576,65 @@ footer a {
     font-size: 17px;
   }
 }
+
+/* ===== WHATSAPP: ОКНО ВЫБОРА ВИДА ДЕЛА ===== */
+
+.waChoiceBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10001; /* выше полосы, плавающих кнопок и уведомления о cookie */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.waChoice {
+  width: 100%;
+  max-width: 340px;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.98);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.waChoiceHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.waChoiceTitle {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.waChoiceClose {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.waChoiceList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn.waChoiceItem {
+  display: block;
+  width: 100%;
+  min-height: 44px; /* удобно нажимать пальцем */
+  text-align: center;
+  text-decoration: none;
+}

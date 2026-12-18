@@ -3,10 +3,13 @@ import { LangSwitch } from "@/components/LangSwitch";
 import { FAQ_PATH } from "@/lib/faqPaths";
 import { HomeLink } from "@/components/HomeLink";
 import { ui, type Lang } from "@/lib/i18n";
+import { WhatsAppChoice } from "@/components/WhatsAppChoice";
 
 type Props = {
   phoneCall: string;
-  waLink: string;
+  // Прежняя прямая ссылка WhatsApp: в полосе теперь окно выбора вида дела (WhatsAppChoice),
+  // проп оставлен, чтобы страницы передавали те же параметры.
+  waLink?: string;
   // На подстраницах показываем ещё и кнопку «← На главную»
   showHome?: boolean;
   lang?: Lang;
@@ -15,7 +18,7 @@ type Props = {
 // Закреплённая компактная полоса сверху — видна всегда, сразу при открытии страницы
 // (место под неё отведено отступом body в globals.css). Кнопки «Позвонить»/WhatsApp
 // только здесь: в первом блоке с фото их нет. Чисто презентационный компонент.
-export function StickyBar({ phoneCall, waLink, showHome = false, lang = "ru" }: Props) {
+export function StickyBar({ phoneCall, showHome = false, lang = "ru" }: Props) {
   const t = ui[lang];
   return (
     <div className="stickyBar">
@@ -47,16 +50,10 @@ export function StickyBar({ phoneCall, waLink, showHome = false, lang = "ru" }: 
             <span className="stickyBtnLabel">{t.call}</span>
           </a>
 
-          <a
-            href={waLink}
-            target="_blank"
-            rel="noreferrer"
-            className="btn btnWA stickyBtn"
-            aria-label={t.whatsapp}
-          >
+          <WhatsAppChoice lang={lang} className="btn btnWA stickyBtn" ariaLabel={t.writeWhatsapp}>
             <span className="stickyBtnIcon" aria-hidden>💬</span>
             <span className="stickyBtnLabel">{t.whatsapp}</span>
-          </a>
+          </WhatsAppChoice>
         </div>
       </div>
     </div>

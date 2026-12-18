@@ -8,6 +8,9 @@ type Strings = {
   call: string;
   whatsapp: string;
   writeWhatsapp: string;
+  waChoiceTitle: string;
+  waChoiceClose: string;
+  waChoices: { label: string; text: string }[];
   home: string;
   faq: string;
   faqShort: string;
@@ -32,6 +35,14 @@ export const ui: Record<Lang, Strings> = {
     call: "Позвонить",
     whatsapp: "WhatsApp",
     writeWhatsapp: "Написать в WhatsApp",
+    waChoiceTitle: "По какому делу вопрос?",
+    waChoiceClose: "Закрыть",
+    waChoices: [
+      { label: "Уголовное дело", text: "Здравствуйте, Ерлан Бапашевич! Вопрос по уголовному делу." },
+      { label: "Гражданское дело", text: "Здравствуйте, Ерлан Бапашевич! Вопрос по гражданскому делу." },
+      { label: "Административное дело", text: "Здравствуйте, Ерлан Бапашевич! Вопрос по административному делу." },
+      { label: "Другое / не знаю", text: "Здравствуйте, Ерлан Бапашевич! Хочу получить консультацию." },
+    ],
     home: "На главную",
     faq: "Вопросы и ответы",
     faqShort: "Вопросы",
@@ -60,6 +71,14 @@ export const ui: Record<Lang, Strings> = {
     call: "Қоңырау шалу",
     whatsapp: "WhatsApp",
     writeWhatsapp: "WhatsApp-қа жазу",
+    waChoiceTitle: "Қандай іс бойынша сұрақ?",
+    waChoiceClose: "Жабу",
+    waChoices: [
+      { label: "Қылмыстық іс", text: "Сәлеметсіз бе, Ерлан Бапашевич! Қылмыстық іс бойынша сұрағым бар." },
+      { label: "Азаматтық іс", text: "Сәлеметсіз бе, Ерлан Бапашевич! Азаматтық іс бойынша сұрағым бар." },
+      { label: "Әкімшілік іс", text: "Сәлеметсіз бе, Ерлан Бапашевич! Әкімшілік іс бойынша сұрағым бар." },
+      { label: "Басқа / білмеймін", text: "Сәлеметсіз бе, Ерлан Бапашевич! Консультация алғым келеді." },
+    ],
     home: "Басты бетке",
     faq: "Сұрақтар мен жауаптар",
     faqShort: "Сұрақтар",
