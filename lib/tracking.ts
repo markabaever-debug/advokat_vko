@@ -40,9 +40,9 @@ export const trackLead = (type: LeadType) => {
 };
 
 export const trackAndOpen = (type: LeadType, url: string) => {
-  // Используется только для WhatsApp-кнопок <button> (hero, плавающие): они не ссылки
-  // <a>, поэтому глобальный обработчик LeadTracking их не ловит — единственное событие
-  // lead_whatsapp_click отправляем здесь.
+  // Для кнопок <button>, открывающих WhatsApp сразу (глобальный LeadTracking ловит только
+  // ссылки <a>). Сейчас все кнопки WhatsApp открывают окно выбора (WhatsAppChoice), где
+  // варианты — ссылки wa.me, поэтому здесь не используется; оставлено на будущее.
   trackLead(type);
 
   setTimeout(() => {

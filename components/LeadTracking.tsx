@@ -7,8 +7,8 @@ import { trackLead } from "@/lib/tracking";
 // событие lead_phone_click, по ссылке WhatsApp (wa.me / api.whatsapp.com) —
 // lead_whatsapp_click (на эти события настроены теги GA4 и Google Ads в GTM).
 // Покрывает все ссылки сразу (шапка/sticky, hero, блоки, памятка, контакты), поэтому
-// отдельные onClick на ссылках не нужны — ровно одно событие на клик. WhatsApp-кнопки
-// (<button>, не ссылки) обрабатываются отдельно в trackAndOpen (lib/tracking.ts).
+// отдельные onClick на ссылках не нужны — ровно одно событие на клик. Кнопки WhatsApp
+// открывают окно выбора (WhatsAppChoice) — событие считается по выбранной в нём ссылке wa.me.
 export function LeadTracking() {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {

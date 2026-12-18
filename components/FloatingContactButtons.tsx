@@ -1,12 +1,9 @@
 "use client";
 
-import { trackAndOpen } from "@/lib/tracking";
 import { ui, type Lang } from "@/lib/i18n";
+import { WhatsAppChoice } from "@/components/WhatsAppChoice";
 
 const phoneCall = "+77775430791";
-const waNumber = "77775430791";
-const waText = encodeURIComponent("Здравствуйте, хочу получить консультацию.");
-const waLink = `https://wa.me/${waNumber}?text=${waText}`;
 
 export function FloatingContactButtons({ lang = "ru" }: { lang?: Lang }) {
   const t = ui[lang];
@@ -20,15 +17,14 @@ export function FloatingContactButtons({ lang = "ru" }: { lang?: Lang }) {
       >
         <PhoneIcon />
       </a>
-      <button
-        type="button"
-        onClick={() => trackAndOpen("whatsapp", waLink)}
+      <WhatsAppChoice
+        lang={lang}
         className="floating-btn floating-btn-wa"
         title={t.whatsapp}
-        aria-label={t.writeWhatsapp}
+        ariaLabel={t.writeWhatsapp}
       >
         <WhatsAppIcon />
-      </button>
+      </WhatsAppChoice>
     </div>
   );
 }
