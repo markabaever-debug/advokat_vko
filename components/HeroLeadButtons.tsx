@@ -1,16 +1,16 @@
 "use client";
 
-import { trackAndOpen } from "@/lib/tracking";
 import { ui, type Lang } from "@/lib/i18n";
+import { WhatsAppChoice } from "@/components/WhatsAppChoice";
 
-// Кнопки «Позвонить»/«WhatsApp» в hero главной с отправкой события аналитики.
+// Кнопки «Позвонить»/«WhatsApp» в первом блоке («Документы», «Вопросы и ответы»).
+// WhatsApp — окно выбора вида дела; события аналитики — глобальный LeadTracking (ссылки tel: и wa.me).
 export function HeroLeadButtons({
   phoneCall,
-  waLink,
   lang = "ru",
 }: {
   phoneCall: string;
-  waLink: string;
+  waLink?: string; // прежняя прямая ссылка; оставлена, чтобы страницы не менять
   lang?: Lang;
 }) {
   const t = ui[lang];
@@ -20,13 +20,9 @@ export function HeroLeadButtons({
         📞 {t.call}
       </a>
 
-      <button
-        type="button"
-        className="btn btnWA"
-        onClick={() => trackAndOpen("whatsapp", waLink)}
-      >
+      <WhatsAppChoice lang={lang} className="btn btnWA" ariaLabel={t.writeWhatsapp}>
         💬 {t.whatsapp}
-      </button>
+      </WhatsAppChoice>
     </div>
   );
 }
